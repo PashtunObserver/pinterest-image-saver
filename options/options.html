@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pinterest Image Saver — Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>Pinterest Image Saver — Options</h1>
+
+    <section class="card">
+      <h2>Pinterest Settings</h2>
+      <p class="muted">
+        Create a Pinterest developer app and a small token-exchange proxy first — see
+        <strong>README.md</strong> for step-by-step instructions. Enter the values it gives you below.
+      </p>
+
+      <label>Client ID
+        <input id="clientId" type="text" placeholder="Your Pinterest app's Client ID" />
+      </label>
+
+      <label>Token-exchange proxy URL
+        <input id="proxyUrl" type="text" placeholder="https://your-proxy.example.workers.dev" />
+      </label>
+
+      <button id="saveAuthConfigBtn" class="btn btn-primary">Save</button>
+      <span id="authConfigSaved" class="saved-flag hidden">Saved ✓</span>
+
+      <div class="account-box">
+        <div>
+          <div class="muted small">Connected account</div>
+          <div id="connectedAccount">Not connected</div>
+        </div>
+        <div class="account-actions">
+          <button id="reconnectBtn" class="btn btn-small">Reconnect</button>
+          <button id="disconnectBtn" class="btn btn-small btn-danger">Disconnect</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Image Settings</h2>
+      <label>Minimum width (px)
+        <input id="minWidth" type="number" min="0" />
+      </label>
+      <label>Minimum height (px)
+        <input id="minHeight" type="number" min="0" />
+      </label>
+      <label class="checkbox-row">
+        <input id="includeBackgroundImages" type="checkbox" />
+        Include CSS background images
+      </label>
+      <label class="checkbox-row">
+        <input id="includeLazyImages" type="checkbox" />
+        Include lazy-loaded / dynamically added images
+      </label>
+      <label class="checkbox-row">
+        <input id="removeDuplicatesAuto" type="checkbox" />
+        Automatically remove duplicate image URLs when scanning
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Saving Settings</h2>
+      <label>Delay between requests (ms)
+        <input id="delayBetweenRequestsMs" type="number" min="0" step="100" />
+      </label>
+      <label>Maximum retries per image
+        <input id="maxRetries" type="number" min="0" max="10" />
+      </label>
+      <label class="checkbox-row">
+        <input id="allowDuplicates" type="checkbox" />
+        Allow duplicate images (create a new Pin even if already saved to that board)
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>History</h2>
+      <p class="muted small" id="historyCount">0 images processed</p>
+      <button id="clearHistoryBtn" class="btn btn-small btn-danger">Clear History</button>
+    </section>
+
+    <button id="saveSettingsBtn" class="btn btn-primary btn-block">Save Settings</button>
+    <span id="settingsSaved" class="saved-flag hidden">Saved ✓</span>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pinterest Image Saver</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <img src="../icons/icon48.png" alt="" class="logo" />
+      <h1>Pinterest Image Saver</h1>
+    </header>
+
+    <!-- Auth required state -->
+    <section id="authView" class="view hidden">
+      <div class="empty-state">
+        <p class="empty-title">Pinterest authentication required</p>
+        <p class="empty-sub" id="authMessage">Connect your Pinterest account to get started.</p>
+        <button id="connectBtn" class="btn btn-primary">Connect Pinterest</button>
+        <p class="hint">Uses Pinterest's official sign-in — no passwords are seen by this extension.</p>
+      </div>
+    </section>
+
+    <!-- Loading state -->
+    <section id="loadingView" class="view">
+      <div class="empty-state">
+        <div class="spinner"></div>
+        <p class="empty-sub" id="loadingMessage">Loading…</p>
+      </div>
+    </section>
+
+    <!-- Main working view -->
+    <section id="mainView" class="view hidden">
+      <div class="page-info" id="pageInfoBox">
+        <div class="page-info-label">Current Page</div>
+        <div class="page-info-title" id="pageTitle">—</div>
+        <div class="page-info-url" id="pageUrl">—</div>
+      </div>
+
+      <div class="row-between">
+        <div id="imagesFoundLabel" class="images-found">Images Found: 0</div>
+        <button id="refreshBtn" class="btn btn-link" title="Rescan the page for images">⟳ Refresh Images</button>
+      </div>
+
+      <div class="field">
+        <label for="boardSearch">Pinterest Board</label>
+        <input id="boardSearch" type="text" placeholder="Search boards…" autocomplete="off" />
+        <select id="boardSelect" size="1"></select>
+      </div>
+
+      <div class="toolbar">
+        <button id="selectAllBtn" class="btn btn-small">Select All</button>
+        <button id="deselectAllBtn" class="btn btn-small">Deselect All</button>
+        <button id="removeDupesBtn" class="btn btn-small">Remove Duplicates</button>
+        <button id="removeInvalidBtn" class="btn btn-small">Remove Invalid</button>
+      </div>
+
+      <div id="imageGridEmpty" class="empty-state small hidden">
+        <p class="empty-sub">No eligible images found on this page.</p>
+      </div>
+
+      <div id="imageGrid" class="image-grid"></div>
+
+      <div class="row-between selected-row">
+        <span id="selectedCount">Selected: 0</span>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="allowDuplicatesToggle" />
+          Allow duplicate images
+        </label>
+      </div>
+
+      <div id="jobError" class="error-banner hidden"></div>
+
+      <button id="saveSelectedBtn" class="btn btn-primary btn-block">Save Selected Images</button>
+      <button id="saveAllBtn" class="btn btn-secondary btn-block">Save All Images</button>
+
+      <div id="progressBox" class="progress-box hidden">
+        <div class="progress-label" id="progressLabel">Saving images…</div>
+        <div class="progress-count" id="progressCount">0 / 0</div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+        <div class="progress-stats">
+          <span class="stat-success" id="statSuccess">Successful: 0</span>
+          <span class="stat-failed" id="statFailed">Failed: 0</span>
+          <span class="stat-remaining" id="statRemaining">Remaining: 0</span>
+        </div>
+        <div id="progressDone" class="progress-done hidden">
+          <p class="done-title">Completed</p>
+          <p id="doneSummary"></p>
+          <button id="retryFailedBtn" class="btn btn-small hidden">Retry Failed</button>
+        </div>
+        <div id="failureList" class="failure-list"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <button id="optionsBtn" class="btn btn-link">Options</button>
+      <button id="disconnectBtn" class="btn btn-link hidden">Disconnect Pinterest</button>
+    </footer>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

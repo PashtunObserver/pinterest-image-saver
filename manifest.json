@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Pinterest Image Saver",
+  "version": "1.0.0",
+  "description": "Detect images on the current webpage and save them to a Pinterest board via the official Pinterest API.",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "identity",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "https://api.pinterest.com/*",
+    "https://www.pinterest.com/*"
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.pinterest.com https://www.pinterest.com https:;"
+  },
+
+  "minimum_chrome_version": "116"
+}
